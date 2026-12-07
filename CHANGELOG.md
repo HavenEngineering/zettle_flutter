@@ -1,3 +1,11 @@
+## 0.4.1
+
+* Android: fix the `IllegalArgumentException: Receiver not registered` crash
+  when the Activity is destroyed. The Zettle SDK is now configured with the
+  application context instead of the Activity, so its Bluetooth receivers are
+  not removed along with the Activity
+* Android: stop the SDK only once when the plugin detaches from the Activity
+
 ## 0.4.0
 
 * Bump Zettle Android SDK version to 2.66.3
