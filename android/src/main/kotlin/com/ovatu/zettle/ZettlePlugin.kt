@@ -85,6 +85,7 @@ class ZettlePlugin: FlutterPlugin, MethodCallHandler, ActivityAware, PluginRegis
     if (sdkStarted) {
       ZettleSDK.instance?.authState?.removeObserver(authObserver)
       ZettleSDK.instance?.stop()
+      sdkStarted = false
     }
   }
 
@@ -137,7 +138,12 @@ class ZettlePlugin: FlutterPlugin, MethodCallHandler, ActivityAware, PluginRegis
       val clientID = args["androidClientId"] as String
       val redirect = args["redirect"] as String
 
-      val config = config(activity) {
+      // Use the application context, not the Activity. The SDK keeps this
+      // context in process-wide singletons and registers BLE broadcast
+      // receivers on it. With an Activity, Android drops those receivers when
+      // the Activity is destroyed, and the SDK's later GATT close() crashes with
+      // "IllegalArgumentException: Receiver not registered".
+      val config = config(activity.applicationContext) {
         isDevMode = false
         auth {
           this.clientId = clientID
