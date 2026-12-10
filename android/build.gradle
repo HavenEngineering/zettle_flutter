@@ -1,10 +1,24 @@
+buildscript {
+    ext.kotlin_version = '2.4.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath "com.android.tools.build:gradle:9.3.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+// AGP 9 compiles Kotlin itself (built-in Kotlin), so this plugin no longer
+// applies kotlin-android. Matches Flutter 3.50's plugin template.
 plugins {
     id "com.android.library"
-    id "kotlin-android"
 }
 
 group 'com.ovatu.zettle'
-version '0.4.1'
+version '0.5.0'
 
 rootProject.allprojects {
     repositories {
@@ -18,12 +32,8 @@ android {
     namespace 'com.ovatu.zettle'
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = '17'
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 
     sourceSets {
@@ -39,6 +49,12 @@ android {
         resources {
             excludes += 'META-INF/*.kotlin_module'
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
     }
 }
 
