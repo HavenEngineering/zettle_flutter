@@ -1,5 +1,11 @@
-## 0.4.1
+## 0.5.0
 
+* Requires Flutter 3.50.2 / Dart 3.14 or later
+* Android: build with AGP 9 and Kotlin 2.4. The plugin no longer applies
+  `kotlin-android` (AGP 9 compiles Kotlin itself), and the JVM target moves
+  from `kotlinOptions` to `kotlin { compilerOptions { ... } }`
+* Android: target Java 21 (was 17). Host apps must build with JDK 21
+* Example app: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, Java 21
 * Android: fix the `IllegalArgumentException: Receiver not registered` crash
   when the Activity is destroyed. The Zettle SDK is now configured with the
   application context instead of the Activity, so its Bluetooth receivers are
